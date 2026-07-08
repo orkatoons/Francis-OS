@@ -1,0 +1,20 @@
+[workspace]
+members = ["core"]
+# The Tauri shell (src-tauri) is excluded from the default workspace build
+# because it needs webkit2gtk system libraries that CI/cloud containers lack.
+# Build it on the desktop with: cd src-tauri && cargo build
+exclude = ["src-tauri"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled", "chrono"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "1"
+ureq = { version = "2", features = ["json"] }

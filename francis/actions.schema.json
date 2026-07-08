@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Francis action",
+  "description": "Every write Francis can perform. A model emits one of these; the deterministic dispatcher in francis-core executes it. JSON is how Francis speaks, not where data lives.",
+  "type": "object",
+  "required": ["action"],
+  "oneOf": [
+    {
+      "properties": {
+        "action": { "const": "log_transaction" },
+        "amount": { "type": "number", "exclusiveMinimum": 0, "description": "rupees" },
+        "direction": { "enum": ["debit", "credit"], "default": "debit" },
+        "category": { "type": "string" },
+        "merchant": { "type": "string" },
+        "note": { "type": "string" },
+        "tags": { "type": "string", "description": "comma list: impulse, misc, reimbursable" },
+        "account": { "type": "string" },
+        "self_transfer": { "type": "boolean", "description": "ICICI↔Kotak: not income, not spend" }
+      },
+      "required": ["action", "amount"]
+    },
+    {
+      "properties": {
+        "action": { "const": "append_daily" },
+        "text": { "type": "string" }
+      },
+      "required": ["action", "text"]
+    },
+    {
+      "properties": {
+        "action": { "const": "log_workout" },
+        "focus": { "type": "string", "description": "omit to use today's split" },
+        "duration_min": { "type": "integer" },
+        "exercises": { "type": "array", "items": { "type": "object" } },
+        "note": { "type": "string" }
+      },
+      "required": ["action"]
+    },
+    {
+      "properties": {
+        "action": { "const": "log_cycling" },
+        "km": { "type": "number" },
+        "minutes": { "type": "integer" },
+        "context": { "enum": ["gym_loop", "commute", "weekend"] },
+        "note": { "type": "string" }
+      },
+      "required": ["action"]
+    },
+    {
+      "properties": {
+        "action": { "const": "add_task" },
+        "title": { "type": "string" },
+        "branch": { "type": "string" },
+        "due_date": { "type": "string", "format": "date" }
+      },
+      "required": ["action", "title"]
+    },
+    {
+      "properties": {
+        "action": { "const": "complete_task" },
+        "id": { "type": "integer" },
+        "title": { "type": "string" }
+      },
+      "required": ["action"]
+    },
+    {
+      "properties": {
+        "action": { "const": "track_daily" },
+        "tracker": { "type": "string" },
+        "value": { "type": "string" },
+        "date": { "type": "string", "format": "date" }
+      },
+      "required": ["action", "tracker", "value"]
+    },
+    {
+      "properties": {
+        "action": { "const": "add_tracker" },
+        "name": { "type": "string" },
+        "unit": { "type": "string" }
+      },
+      "required": ["action", "name"]
+    },
+    {
+      "properties": {
+        "action": { "const": "add_idea" },
+        "title": { "type": "string" },
+        "platform": { "enum": ["ig", "yt"] },
+        "tags": { "type": "string", "description": "hook/style/subject" },
+        "body": { "type": "string" }
+      },
+      "required": ["action", "title"]
+    },
+    {
+      "properties": {
+        "action": { "const": "move_content_stage" },
+        "id": { "type": "integer" },
+        "title": { "type": "string" },
+        "stage": {
+          "enum": ["idea", "script", "recording", "clip_gathering", "editing", "publishing", "tracking"]
+        }
+      },
+      "required": ["action", "stage"]
+    },
+    {
+      "properties": {
+        "action": { "const": "log_watch" },
+        "title": { "type": "string" },
+        "kind": { "enum": ["show", "movie", "game", "book"] },
+        "progress": { "type": "string" },
+        "rating": { "type": "number" },
+        "status": { "enum": ["active", "done", "backlog", "dropped"] }
+      },
+      "required": ["action", "title"]
+    },
+    {
+      "properties": {
+        "action": { "const": "add_xp" },
+        "skill": { "type": "string" },
+        "branch": { "type": "string" },
+        "xp": { "type": "integer" },
+        "reason": { "type": "string" }
+      },
+      "required": ["action", "skill", "xp"]
+    },
+    {
+      "properties": {
+        "action": { "const": "add_grocery" },
+        "name": { "type": "string" },
+        "est_cost": { "type": "number", "description": "rupees" }
+      },
+      "required": ["action", "name"]
+    },
+    {
+      "properties": {
+        "action": { "const": "set_goal_saved" },
+        "name": { "type": "string" },
+        "saved": { "type": "number", "description": "rupees" }
+      },
+      "required": ["action", "name", "saved"]
+    },
+    {
+      "properties": {
+        "action": { "const": "rate_day" },
+        "rating": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "mood": { "type": "string" },
+        "highlights": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["action"]
+    }
+  ]
+}

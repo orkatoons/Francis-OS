@@ -1,0 +1,166 @@
+Francis-OS · Master Plan
+Version: v1.1 — build-ready handoff for Claude Code +
+Fable, now grounded in real transaction data.
+Changes from v1.0: Finance branch seeded with
+actual 6-month spending baseline + category seeds +
+savings math · routine finalized (gym near PG, cycle
+casually to/from) · tax decision locked (pay US, file
+both) · bike corrected to ₹1L · payout + iCloud
+confirmed.
+0–5, 7–13: unchanged from v1.0
+except where noted below.
+(Vision, principles, dual-store architecture, Francis
+local/cloud split + routing + strain + JSON↔store,
+proactive Briefing Loop, experiment framework,
+graph/skills/gamification, HUD views, Captain's Log,
+"done" definition, build sequence, locked decisions all
+stand.)
+4. Calendar spine — routine (FINAL)
+
+Wake 07:30. Morning: warm water → ~15 min →
+then cycle casually to the gym near the PG (easy
+pace, arrive un-sweaty) → workout → cycle back
+→ bathe → breakfast → pack tiffin (from fridge),
+laptop+charger → office.
+Office: Mon–Fri 10:00–18:00 (Indiranagar). Leave
+~19:00 (realistic, not 18:30) → home ~19:20–
+19:30, tightening the weekday content window
+slightly.
+Gym: 5 days, Mon–Fri, near PG (walking distance,
+cycled casually). Split (default — confirm): Mon
+Chest · Tue Back · Wed Legs · Thu Shoulders · Fri
+Arms. Francis announces "today = X day."
+Office commute: Rapido or cycle, by energy (gym
+cycle stays on the PG↔gym loop).
+Weekend cycling: 1 day, morning, spontaneous →
+Francis nudges Thu/Fri "Sat or Sun?"; often
+doubles as a content shoot (~08:00–13:00).
+Content blocks: weekday evenings (home
+~19:00); Fridays ≈ zero; weekends 2–3 hrs/day.
+Finance dates: salary, rent, EMIs, subscription
+renewals, tax deadlines seed the spine.
+6.1 Health & Training — diet
+unchanged (see v1.0). Meal-prep
+
+planned with Finance below.
+6.4 💰 Finances — GROUNDED IN
+REAL DATA
+Income
+Kite ₹75,000/mo net (current; tax applies at Kite
+— reserve accordingly).
+Previous-job payout ₹90k–1L, mid-July, one-
+time. Includes the April incentive (₹27k). Already
+tax-paid → treat as net/liquid.
+Prior-job payroll (data): ~₹59k/mo Feb–May,
+tapering to near-zero June (transition).
+Occasional content/freelance credits (e.g.
+Cashfree ₹13,219 in June).
+Set-aside & tax
+Reserve 15.5% of income for tax → ICICI. (Confirm
+exact rate with filer now salaried.)
+Decision: pay US taxes, file both US + India. OS
+tracks, doesn't strategize.
+Obligations to track: US FY2024 — ~$700
+remaining (of ~$1,100; $405 paid; unfiled; paper-
+file, India↔US postal disruption, courier via DTDC
+₹2–4k). US FY2025 — ~$400. ≈ ₹94–98k total.
+Payout ≈ covers it.
+
+Payment approach (user's open call): clear overdue
+FY2024 first (penalty/interest accrues); FY2025
+$400 one-go recommended (splitting defers only
+~₹17k). Confirm penalty-accrual with filer.
+Accounts
+ICICI (…5038) — income lands, savings + tax
+reserve. (Balance fell ₹1.16L → ₹36k over Jan–Jun
+— thin cushion; rebuild is priority.)
+Kotak (…8662) — expenditure; funded by self-
+transfers from ICICI; GPay linked here.
+⭐ Real spending baseline (Jan–Jun 2026,
+GPay/Kotak)
+Total spend ₹3,59,267 over 6 mo = ~₹59,900/mo
+avg (range ₹40k Jun → ₹72k Mar). ≈ equal to
+income → breakeven, drawing down savings.
+"Received" ₹3.06L is mostly self-transfers
+(₹2.36L); true reimbursements from friends
+~₹70k.
+Category seeds (pre-load these into the Ledger):
+| Category | 6-mo ₹ | % | Note |
+|---|---|---|---|
+| People / small vendors | 1,41,223 | 39% | 741
+txns, ~₹190 avg — daily food/auto/tea/vendors +
+friends |
+| Food & Dining | 65,364 | 18% |
+
+Swiggy/Zomato/eating out (~₹10.9k/mo) |
+| Rent / PG (Stanza) | 61,004 | 17% | ~₹10k/mo |
+| Other merchants | 21,112 | 6% | |
+| Travel (flights/trips) | 20,593 | 6% | IndiGo, Air
+India Express |
+| Groceries / quick-com | 15,841 | 4% |
+Zepto/Blinkit |
+| Entertainment | 13,344 | 4% | |
+| Alcohol | 9,905 | 3% | |
+| Subscriptions/Digital | 8,634 | 2% | Google Play
+etc. |
+(Transport/Health read near-zero because
+autos/Rapido/small shops fall under
+"People/vendors" — real food + transport spend is
+understated in their own rows and buried there.)
+Key insight for Francis to surface: the money
+leaks through hundreds of small UPI payments,
+mostly food. Food (delivery + dining + vendor +
+grocery) is realistically ₹25–30k/mo. This is the
+primary savings lever and the reason Finance +
+Diet are one cluster.
+Budgets (target)
+₹400/weekday, ₹1,500/weekend-day →
+~₹21k/mo discretionary.
+Budget-left shown daily / weekly / monthly on
+dashboard + finance view.
+
+Committed monthly ≈ rent ₹12k (confirmed) +
+subs ~₹3k (Google Storage amortized ~₹73/mo)
++ tax reserve + discretionary ₹21k → surplus
+~₹30–35k/mo on ₹75k (only if budget held; at
+₹60k/mo actual, surplus = 0).
+Subscriptions (confirmed)
+Google One / Storage 200GB — ₹219 per 3 months
+(quarterly, not monthly; next due end of July; may
+upsize later) · Instagram verified ₹660/mo · F1TV
+~₹400/mo (or bulk, possibly split with friends) · cloud
+$20/mo · Google Play (recurring, ~₹7k over 6 mo —
+review).
+Savings goals (priority, with runway)
+1. Emergency fund ₹1,00,000 — rebuild first; ~4–6
+mo at target surplus.
+2. Second-hand bike ₹1,00,000 — first week Nov:
+down ~₹30–35k + gear ~₹20k + on-road ~₹5–12k
+(transfer + insurance; lifetime road tax usually pre-
+paid on used bikes) → ~₹55–65k by end-Oct,
+then EMI ~₹5k/mo × 18 + service/maintenance.
+3. GoPro ₹15–20k — before year-end (content).
+4. Move-out Feb/Mar 2027 — last-month rent (keep
+₹12k bonus) + new deposit (SBI). Plan later.
+5. Brother's birthday parcel — few hundred.
+
+Finance-view features
+Budget-left (D/W/M) · category tracking (seeds
+above) · goal-progress trackers w/ dates ·
+impulse/misc tagging · tax-obligation tracker
+(FY24/FY25 amounts, paid/remaining, deadlines) ·
+self-transfer detection (don't count ICICI→Kotak or
+self-received as income/spend).
+14. Confirm before / at Fable build
+1. ✅ Transactions received + analysed (baseline
+above).
+2. 15.5% set-aside — confirm rate/applicability now
+salaried (filer question).
+3. Tax payment split — your call on FY2025 one-go
+vs 2-part (analysis in Finance §).
+4. Gym 5-day split — accept
+Chest/Back/Legs/Shoulders/Arms or reset.
+5. Local model — pick current best ~7B tool-caller at
+build.
+6. Subscriptions — confirm F1TV plan choice +
+review the ~₹7k Google Play spend.

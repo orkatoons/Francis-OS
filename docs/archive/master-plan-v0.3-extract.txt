@@ -1,0 +1,252 @@
+Francis-OS · Master Plan
+Version: v0.3 — the concept layer.
+Purpose: the single "what we're building and what done looks like"
+spec. Claude Code + Fable executes. Francis = the assistant
+persona inside the OS.
+What changed from v0.2: re-sequenced to Finance + Diet first (two-
+cluster model) · captured full content pipeline, routine anchors, and
+diet · added §3 How Francis Works (routing, strain, Claude setup,
+JSON↔store) · gamification locked ON · explicit HUD view list ·
+extensible daily tracker · credit-optimization principle.
+0. One-line vision
+A local-first, cinematic, gamified command center — Stark/Batman
+HUD on the surface, plain files underneath — that lets you see, plan,
+and log your whole life from one desktop screen, operated by hand
+or by talking to Francis, who also plans your day, pushes you toward
+your goals (using what it knows about you), and asks the questions
+it needs answered.
+1. Design principles
+1. Local-only. All data on your machine.
+2. Files are truth; the HUD is a lens. Any model can operate it; no
+lock-in.
+3. The calendar is the spine. Every domain writes into one
+timeline.
+
+4. Francis is proactive and personal. It reads state and comes to
+you — briefings, nudges, questions — and uses your history to
+push you.
+5. Every branch → skills, and it's gamified. Skills level up (XP).
+Cinematic look + game layer coexist.
+6. Frictionless capture. Say it to Francis, or use HUD quick-forms.
+Same files.
+7. Extensible by design. New daily-tracked items, new skills, new
+tags can be added anytime without a rebuild.
+2. Architecture — three layers
+🧠 Core (brain) — dual store, local
+Vault — markdown, wiki-linked. Ideas, scripts, journals, hubs,
+skill pages, knowledge notes, client notes. This is the graph.
+Ledger — local SQLite (single file, queryable). Transactions,
+budgets, metrics, workout logs, watch/read progress, calendar
+events, daily-tracker values.
+Link convention: Ledger rows carry note_id ; Vault notes carry
+frontmatter ( type , branch , ids , tags ). Everything tag-able
+so references build up over time.
+🖥️ Face (HUD) — custom desktop app, Tauri (RAM-light)
+Cinematic, dark, gamified. Reads Vault + Ledger, stores nothing.
+View list in §9.
+✋ Hands — the Francis split
+Francis-local — ~7B model (Qwen2.5-7B class), 4-bit, via
+Ollama. Quick capture + templated nudges. Output constrained
+to strict JSON.
+
+Francis-cloud — Claude via Claude Code. Reasoning, synthesis,
+analysis, briefings.
+Manual — markdown edits + HUD quick-forms.
+3. How Francis Works (technical — answers
+your questions)
+Routing (local vs cloud): by reasoning depth × frequency.
+Local: frequent, structured, low-reasoning — quick logs, "today =
+back day," lookups. Offline, free, instant.
+Cloud (Claude): rare, high-value — morning briefing, cross-
+branch suggestions, experiment analysis, transaction
+categorization, Captain's Log narrative, monthly content
+planning.
+HUD auto-routes simple/known intents to local; a "deep" button
+forces Claude.
+System strain: 7B Q4 ≈ 5GB VRAM (fits 6GB) + light RAM. Model
+wakes only while generating a short JSON, then Ollama auto-
+unloads on idle and frees VRAM/RAM. Light desktop use →
+unnoticeable. Games / video editing → keep it unloaded. It's a utility
+that sleeps, not a constant drain.
+Claude setup: two touchpoints —
+1. Build-time: Claude Code + Fable builds the system (HUD, wiring,
+schemas). Where Fable credits go.
+2. Run-time: cloud Francis = batched, scheduled Claude calls (one
+morning brief, one evening wrap, weekly analysis, batch
+categorization). Daily credits stay tiny.
+JSON ↔ store (no conflict): JSON is how Francis speaks, not where
+data lives.
+"log ₹450 lunch" → local model emits
+
+{"action":"log_transaction","amount":450,"category":"food",...}
+→ a deterministic write-tool runs the SQL INSERT into the Ledger.
+Markdown works the same: an append_daily action → tool
+appends to today's Captain's Log .md . Model → JSON action →
+tool → SQLite / markdown. The schema just guarantees a small
+model emits valid, parseable actions.
+Credit optimization (daily): local-first for everything routine; Claude
+reserved, batched, and scheduled; categorization run as one batch
+job, not per-transaction.
+4. The calendar spine (routine anchors
+captured)
+Define a routine template once → recurring events → Today panel
+merges them.
+Fixed: office Mon–Fri 10:00–18:00 (Indiranagar). Wake goal
+08:00; morning routine (warm water → ~15 min → break →
+bathe → breakfast).
+Commute: leave ~09:20 → ~09:50; leave 08:00–08:30 → 20–25
+min. Default Rapido to office; cycle possible. Cycle can be
+stored at his PG or Andrew's (5 min from office+gym). Open:
+gym before vs after office (two gyms — near PG, near office).
+Gym: 3 days (Tue–Thu). Split = Chest → Back → Legs → Arms
+(4-part across 3 slots — decide fixed weekly vs rotating; see §12).
+Francis announces "today = X day."
+Cycling: 1 weekend day, morning, decided spontaneously →
+Francis nudges Thu/Fri: "Saturday or Sunday?"
+Content blocks: weekday evenings after office (home ~19:00–
+19:10); Fridays ≈ zero; weekends 2–3 hrs/day (min ~4 hrs total,
+up to 6–8 if free). Content shoots often happen during weekend
+cycling (~08:00–13:00).
+
+Finance dates: salary, rent, EMIs, bills seed into the spine early.
+Micro-tasks: buy bread, prep lunch, cycle-vs-Rapido — surfaced
+and ticked off.
+5. The Proactive Layer — Francis's Briefing
+Loop
+Morning Briefing (cloud): Today across branches + decisions it
+needs ("cycle Sat or Sun?", "cycle or Rapido? rain at 18:00 →
+Rapido back") + personalized pushes ("one session off a 3-week
+streak").
+Today panel content: how you're doing per branch, one
+upcoming thing per branch, current progress, friendly reminders
+— can change daily or persist.
+Evening Wrap: feeds the Captain's Log ("here's your day —
+anything to add?").
+Event nudges: goal off-pace, video stuck in a stage, EMI due
+tomorrow.
+In-HUD learning bites: fun fact / news item surfaced in the
+HUD.
+6. The five branches
+6.1 🏋️ Health & Training (Cluster A — with Finance)
+Diet (captured): takes lunch to office; quick assemble-style
+meals (bread + jam/PB/cheese, toast), dinner rice/chapati, fruit
+juices, almonds, chocos+milk, open to hummus/curd; budget up
+to ₹200/day extra (mainly protein). Wants help sourcing locally
+(e.g. ₹20 cheese blocks). Meal-prep planned with Finance.
+
+Modules: training calendar, split tracker, meal-prep & grocery
+planner, workout log, cycling log, cycle-vs-Rapido decision.
+Skills: Consistency (streak), Strength, Cardio/cycling distance,
+Nutrition adherence.
+Source: Cult app + quick logs. (Health/training data to be
+provided.)
+6.2 ✍️ Work — Copywriting Pipeline (later — workflow TBD
+in a day or two)
+Modules: task board (Brief→Draft→Review→Delivered),
+project/client tracker, swipe file, deadlines, experiment hooks
+(§7).
+Skills: pieces shipped, frameworks learned, turnaround time.
+6.3 🎬 Content Engine (Cluster B — with Routine; fully
+captured)
+Cadence: 1 Instagram/week + 1 YouTube/2 weeks (not
+necessarily correlated). Start with some long-form for a month
+or two, then reassess.
+IG pipeline (~5 hrs): ideation+research 30–45m · scripting 1.5h
+· recording 30m · clip gathering 30–45m · editing 1.5–2h.
+YT pipeline: ideation 30–45m · scripting ≥2h · storyboarding (b-
+roll/look) 1–2h · recording (cycling/shoot/home ~30m) · editing
+4h (light) to 6–8h (heavy).
+Rhythm: weekday evenings for IG; finish during week if weekend
+plans; weekends 2–3h/day for bigger work.
+Monthly ritual: once a month, 2–3h, plan the whole month's
+videos → seeds the calendar.
+Modules: Idea Bank (tag hook/style/subject), Production Board
+(Idea → Script → Recording → Clip Gathering → Editing →
+Publishing → Tracking), Publishing Calendar, Metrics Tracker
+
+(views, retention curve, reach, saves, shares), Experiment Log
+(§7).
+Skills: hook-writing, retention/pacing, thumbnail/cover, scripting
+speed, ideation volume, storyboarding.
+Loop: Learn (§6.5) knowledge notes auto-suggest as reel ideas.
+6.4 💰 Finances (Cluster A — FIRST)
+Modules: transaction ledger (import 6-mo raw data →
+categorize → spending habits), budget, income/expense
+tracker, investment tracker, debt/EMI schedule, savings goals.
+Goals (captured — confirm specifics): ~October target
+purchase (GoPro?), first second-hand bike on EMI ~November,
+food budget ₹200/day, flat down-payment (longer-term).
+Skills: savings rate, budget adherence, category discipline.
+Source: 6-month raw transactions (to be provided) + ongoing
+chat logs.
+6.5 🎮📚 Personal — Play + Learn
+Play: currently-watching w/ S/E progress (The Studio S1E8, The
+Orville S2E2, Silicon Valley S1E7), reading (48 Laws of Power),
+games; ratings. Skills: books finished, completion rate, backlog
+burn-down.
+Learn (conscious consumption): Knowledge Log tagged by
+interest (military scenarios/equipment/history; cars —
+types/mechanics/how they work). Notes join the graph, cross-
+link to Content Idea Bank. Skills: Military, Automotive, History —
+levelled by what you consume + note.
+7. Experiment / Test framework (shared: Work
++ Content)
+
+Hypothesis → variant → linked outcome metrics → verdict. Every
+experiment is a note linked to its metrics row, so lessons (e.g. facts
+mid-video > up-front) are permanent + queryable. Analyse on
+demand via cloud Francis.
+8. Graph, skills & gamification (locked ON)
+Branch → module → atomic note, all wiki-linked and tagged. Skills
+are first-class nodes carrying XP/levels. Graph view = a zoomable
+map of your life. Game layer + Iron Man/Batman aesthetic coexist.
+9. HUD views (explicit, from your spec)
+Overview dashboard (Today panel + per-branch status).
+Branch / skill view (drill into any skill or branch).
+Calendar view (the timeline).
+Logs view (daily Captain's Log entries — separate from
+calendar).
+Learning section (knowledge notes + in-HUD fun-fact/news
+bites).
+Work section · Content section (pipelines).
+Tracking view (extensible daily tracker).
+10. Captain's Log + daily tracking
+Captain's Log: daily narrative entry (dictate/type, Francis drafts),
+auto-captured highlights & achievements, day rating/mood,
+scrollable retrospective ("how the day was").
+Extensible daily tracker: a configurable list of things tracked
+every day; add a new one anytime and it joins the list.
+
+Post-day interview: Francis asks you a few questions each
+evening beyond the auto-logged actions.
+11. What "done" looks like — v1
+[ ] HUD boots with Today + Briefing merging all branches.
+[ ] All branches render with real seeded data; skills + XP visible.
+[ ] Francis-local logs by voice/chat (valid writes); Francis-cloud
+briefs/suggests/analyses.
+[ ] HUD quick-forms + manual work everywhere; daily tracker
+extensible.
+[ ] All local; graph browsable; Captain's Log retrospective works.
+[ ] Finances: 6 months imported + categorized. Meal-prep plan +
+grocery list live.
+12. Build sequence (re-sequenced per your
+call)
+1. Lock this concept (you + me).
+2. Skeleton (Claude Code + Fable): HUD shell + dual store +
+Francis wiring — empty but live.
+3. Cluster A — Money & Fuel (FIRST): Finances (import +
+categorize 6 mo) + Diet/Meal-prep, planned together. Seed
+EMI/bill dates into the spine.
+4. Cluster B — Time & Output: Content pipeline + Gym/Cycling
+routine → populate the calendar spine.
+5. Personal (Play + Learn).
+6. Work — once the agency workflow is clear.
+
+13. Open decisions
+1. Gym split: fixed weekly (Tue=Chest, Wed=Back, Thu=Legs, arms
+folded in) or rotating 4-part across the 3 slots?
+2. Finance goals: confirm the ~October purchase (GoPro?) +
+November bike EMI + amounts.
+3. Local model: pick current best ~7B tool-caller at build time.
+4. ✅ Gamification ON · ✅ Tauri HUD · ✅ SQLite Ledger · ✅
+Name Francis-OS.
